@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Carrusel 3D de CV (Baraja)</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #222;
+  font-family: sans-serif;
+  overflow: hidden;
+}
+
+.container {
+  position: relative;
+  width: 600px;
+  height: 450px;
+  perspective: 1200px;
+}
+
+.carousel {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease;
+}
+
+.card {
+  position: absolute;
+  width: 450px;
+  height: 550px;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Posiciones predefinidas tipo baraja */
+.pos0 { transform: translate(-50%, -50%) translateZ(300px) rotateY(0deg) scale(1); }
+.pos1 { transform: translate(-50%, -50%) translateZ(150px) rotateY(-15deg) scale(0.9); }
+.pos2 { transform: translate(-50%, -50%) translateZ(50px) rotateY(-30deg) scale(0.8); }
+.pos3 { transform: translate(-50%, -50%) translateZ(-50px) rotateY(30deg) scale(0.8); }
+.pos4 { transform: translate(-50%, -50%) translateZ(150px) rotateY(15deg) scale(0.9); }
+.pos5 { transform: translate(-50%, -50%) translateZ(-200px) rotateY(0deg) scale(0.7); }
+
+/* Botones */
+button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 24px;
+  color: white;
+  background: rgba(0,0,0,0.6);
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+#prev { left: -80px; }
+#next { right: -80px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="carousel" id="carousel">
+    <div class="card"><img src="Captura de pantalla 2025-12-14 235016.png"></div>
+    <div class="card"><img src="Captura de pantalla 2025-12-14 235050.png"></div>
+    <div class="card"><img src="Captura de pantalla 2025-12-14 235253.png"></div>
+    <div class="card"><img src="Captura de pantalla 2025-12-14 235340.png"></div>
+    <div class="card"><img src="Captura de pantalla 2025-12-14 235430.png"></div>
+    <div class="card"><img src="Captura de pantalla 2025-12-14 235545.png"></div>
+  </div>
+
+  <button id="prev">&#10094;</button>
+  <button id="next">&#10095;</button>
+</div>
+
+<script>
+let carousel = document.getElementById('carousel');
+let cards = carousel.children;
+let positions = ["pos0","pos1","pos2","pos3","pos4","pos5"];
+
+// Asignar posiciones iniciales
+function applyPositions() {
+  for (let i = 0; i < cards.length; i++) {
+    cards[i].className = "card " + positions[i];
+  }
+}
+applyPositions();
+
+// Girar a la izquierda
+document.getElementById("next").onclick = () => {
+  positions.push(positions.shift());
+  applyPositions();
+};
+
+// Girar a la derecha
+document.getElementById("prev").onclick = () => {
+  positions.unshift(positions.pop());
+  applyPositions();
+};
+</script>
+
+</body>
+</html>
